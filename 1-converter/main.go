@@ -6,13 +6,20 @@ import (
 )
 
 func main() {
-	val, result := valInput()
-	quantity := quantityInput()
-	final, err := calculated(val, result, quantity)
-	if err != nil {
-		fmt.Println(err)
+	for {
+		val, result := valInput()
+		quantity := quantityInput()
+		final, err := calculated(val, result, quantity)
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
+		outputResult(final)
+		isRepeatCalculation := checkRepeatCalculation()
+		if !isRepeatCalculation {
+			break
+		}
 	}
-	outputResult(final)
 }
 
 func valInput() (string, string) {
@@ -49,7 +56,7 @@ func quantityInput() float64 {
 
 func calculated(val string, result string, quantity float64) (float64, error) {
 	if val != "USD" && val != "EUR" && val != "RUB" && result != "USD" &&
-		result != "EUR" && result != "RUB" {
+		result != "EUR" && result != "RUB" && quantity <= 0 {
 		return 0, errors.New("Указана неверная валюта")
 	}
 	var QWE float64
@@ -76,4 +83,14 @@ func calculated(val string, result string, quantity float64) (float64, error) {
 func outputResult(final float64) {
 	result := fmt.Sprintf("Ваша сконвертируемая валюта: %.2f", final)
 	fmt.Println(result)
+}
+
+func checkRepeatCalculation() bool {
+	var userChoise string
+	fmt.Print("Вы хотите сделать ещё расчёт (y/n): ")
+	fmt.Scan(&userChoise)
+	if userChoise == "y" || userChoise == "Y" {
+		return true
+	}
+	return false
 }
