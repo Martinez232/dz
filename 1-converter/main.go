@@ -27,30 +27,71 @@ func valInput() (string, string) {
 	var a string = "USD"
 	var b string = "EUR"
 	var c string = "RUB"
-	g := fmt.Sprintf("Введите свою валюту(%s, %s, %s):", a, b, c)
-	fmt.Print(g)
-	fmt.Scan(&val)
+	for {
+		g := fmt.Sprintf("Введите свою валюту(%s, %s, %s):", a, b, c)
+		fmt.Print(g)
+		fmt.Scan(&val)
+		if val != a && val != b && val != c {
+			fmt.Println("Введена неверная валюта")
+			continue
+		}
+		break
+	}
+
 	switch {
 	case val == a:
-		q := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", b, c)
-		fmt.Print(q)
-		fmt.Scan(&result)
+		for {
+			q := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", b, c)
+			fmt.Print(q)
+			fmt.Scan(&result)
+			if result != b && result != c {
+				fmt.Println("Введена неверная валюта")
+				continue
+			}
+			break
+		}
 	case val == b:
-		w := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", a, c)
-		fmt.Print(w)
-		fmt.Scan(&result)
+		for {
+			w := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", a, c)
+			fmt.Print(w)
+			fmt.Scan(&result)
+			if result != a && result != c {
+				fmt.Println("Введена неверная валюта")
+				continue
+			}
+			break
+		}
 	case val == c:
-		e := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", a, b)
-		fmt.Print(e)
-		fmt.Scan(&result)
+		for {
+			e := fmt.Sprintf("Введите валюту, которую хотите получить(%s, %s): ", a, b)
+			fmt.Print(e)
+			fmt.Scan(&result)
+			if result != a && result != b {
+				fmt.Println("Введена неверная валюта")
+				continue
+			}
+			break
+		}
 	}
 	return val, result
 }
 
 func quantityInput() float64 {
 	var quantity float64
-	fmt.Print("Введите количество вашей валюты: ")
-	fmt.Scan(&quantity)
+	for {
+		fmt.Print("Введите количество вашей валюты: ")
+		_, err := fmt.Scan(&quantity)
+		if err != nil {
+			fmt.Println("Ошибка: Введите число")
+			fmt.Scanln()
+			continue
+		}
+		if quantity <= 0 {
+			fmt.Println("Введено неверное количество валюты")
+			continue
+		}
+		break
+	}
 	return quantity
 }
 
