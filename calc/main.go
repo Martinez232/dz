@@ -3,19 +3,14 @@ package main
 import (
 	"fmt"
 	"sort"
+	"strconv"
+	"strings"
 )
 
 func main() {
 	fmt.Println("Калькулятор")
-	numbers := []float64{}
 	operation := scanUserOperation()
-	for {
-		scan := scanUserNumbers()
-		if scan == 0 {
-			break
-		}
-		numbers = append(numbers, scan)
-	}
+	numbers := scanUserNumbers()
 	switch {
 	case operation == "SUM" || operation == "sum":
 		sum := calculateSum(numbers)
@@ -43,11 +38,20 @@ func scanUserOperation() string {
 	return scan
 }
 
-func scanUserNumbers() float64 {
-	var num float64
-	fmt.Print("Введите числа (n для выхода):")
-	fmt.Scan(&num)
-	return num
+func scanUserNumbers() []float64 {
+	var input string
+	fmt.Print("Введите числа через запятую: ")
+	fmt.Scan(&input)
+	parts := strings.Split(input, ",")
+	var numbers []float64
+	for _, part := range parts {
+		part = strings.TrimSpace(part)
+		num, err := strconv.ParseFloat(part, 64)
+		if err == nil {
+			numbers = append(numbers, num)
+		}
+	}
+	return numbers
 }
 
 func calculateSum(numbers []float64) float64 {
