@@ -107,7 +107,7 @@ func calculated(val string, result string, quantity float64) (float64, error) {
 	var QWE float64
 	const USDEUR float64 = 0.85
 	const USDRUB float64 = 76.65
-	const EURRUB float64 = 90.15
+	const EURRUB float64 = USDRUB / USDEUR
 	switch {
 	case val == "USD" && result == "EUR":
 		QWE = quantity * USDEUR
