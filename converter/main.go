@@ -103,7 +103,7 @@ func calculated(val string, result string, quantity float64) (float64, error) {
 	if quantity <= 0 {
 		return 0, errors.New("Количество должно быть положительным")
 	}
-	rates := map[string]float64{
+	ratesMap := map[string]float64{
 		"USD-EUR": 0.85,
 		"USD-RUB": 76.65,
 		"EUR-USD": 1 / 0.85,
@@ -111,8 +111,9 @@ func calculated(val string, result string, quantity float64) (float64, error) {
 		"RUB-USD": 1 / 76.65,
 		"RUB-EUR": 1 / 90.15,
 	}
+	rates := &ratesMap
 	key := val + "-" + result
-	rate, exists := rates[key]
+	rate, exists := (*rates)[key]
 	if !exists {
 		return 0, errors.New("Указана неверная валюта")
 	}
