@@ -100,29 +100,23 @@ func quantityInput() float64 {
 }
 
 func calculated(val string, result string, quantity float64) (float64, error) {
-	if val != "USD" && val != "EUR" && val != "RUB" && result != "USD" &&
-		result != "EUR" && result != "RUB" && quantity <= 0 {
+	if quantity <= 0 {
+		return 0, errors.New("Количество должно быть положительным")
+	}
+	rates := map[string]float64{
+		"USD-EUR": 0.85,
+		"USD-RUB": 76.65,
+		"EUR-USD": 1 / 0.85,
+		"EUR-RUB": 90.15,
+		"RUB-USD": 1 / 76.65,
+		"RUB-EUR": 1 / 90.15,
+	}
+	key := val + "-" + result
+	rate, exists := rates[key]
+	if !exists {
 		return 0, errors.New("Указана неверная валюта")
 	}
-	var QWE float64
-	const USDEUR float64 = 0.85
-	const USDRUB float64 = 76.65
-	const EURRUB float64 = USDRUB / USDEUR
-	switch {
-	case val == "USD" && result == "EUR":
-		QWE = quantity * USDEUR
-	case val == "USD" && result == "RUB":
-		QWE = quantity * USDRUB
-	case val == "EUR" && result == "RUB":
-		QWE = quantity * EURRUB
-	case val == "EUR" && result == "USD":
-		QWE = quantity / USDEUR
-	case val == "RUB" && result == "USD":
-		QWE = quantity / USDRUB
-	case val == "RUB" && result == "EUR":
-		QWE = quantity / EURRUB
-	}
-	return QWE, nil
+	return quantity * rate, nil
 }
 
 func checkRepeatCalculation() bool {
